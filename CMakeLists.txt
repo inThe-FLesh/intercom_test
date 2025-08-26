@@ -31,11 +31,14 @@ endif()
 # ---- Library ----
 # Add your sources here
 set(INTERCOM_SOURCES
-  src/placeholder.cpp
+  src/MqttPublisher.cpp
+  src/MessageDivider.cpp
 )
 
 add_library(${PROJECT_NAME}_lib ${INTERCOM_SOURCES})
 set_target_properties(${PROJECT_NAME}_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+find_package(spdlog REQUIRED)
 
 target_include_directories(${PROJECT_NAME}_lib
   PUBLIC
@@ -46,6 +49,7 @@ target_link_libraries(${PROJECT_NAME}_lib
   PUBLIC
     nlohmann_json::nlohmann_json
     ${MOSQUITTO_LIB}
+    spdlog::spdlog
 )
 
 # Optional: build tiny test apps that use the lib
